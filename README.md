@@ -3,7 +3,7 @@
 Aljory Cleaning Services — cleaning and maintenance bookings in Dubai.
 
 Book tiling, plumbing, painting, cleaning and maintenance, all in Dubai only.
-Bookings are confirmed on WhatsApp to +971 52 351 6186.
+Bookings are confirmed on WhatsApp to +971 50 383 6250.
 
 ## Services (11)
 
