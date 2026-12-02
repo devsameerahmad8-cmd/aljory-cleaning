@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aljory Cleaning Services — Cleaning &amp; Building Maintenance in Dubai</title>
 <meta name="description" content="Aljory Cleaning Services for homes and buildings in Dubai. Book tiling, plumbing, painting, cleaning and maintenance in Dubai. Book on WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 <style>
   :root{
     --navy:#0f2a44; --navy2:#163a5c; --teal:#0e8a7b; --teal-light:#e6f4f1;
@@ -18,7 +20,16 @@
   header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1080px;margin:0 auto}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-  .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--teal);display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+  .brand-logo{background:#fff;border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center}
+  .brand-logo img{height:34px;width:auto;display:block}
+  .hero-logo{background:#fff;border-radius:14px;padding:12px 18px;display:inline-block;margin-bottom:22px}
+  .hero-logo img{height:52px;width:auto;display:block}
+  .footer-logo{background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;align-items:center;margin-bottom:10px}
+  .footer-logo img{height:36px;width:auto;display:block}
+  .contact-logo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:inline-block;margin-bottom:20px}
+  .contact-logo img{height:48px;width:auto;display:block}
+  .booking-logo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center;margin-bottom:14px}
+  .booking-logo img{height:32px;width:auto;display:block}
   .brand b{font-size:19px;letter-spacing:.2px}
   .brand small{display:block;font-size:12px;color:#bcd2e0;font-weight:400}
   .nav-links{display:flex;gap:20px;align-items:center}
@@ -132,9 +143,8 @@
 
 <header>
   <div class="nav">
-    <a class="brand" href="#top" id="brand-home">
-      <span class="brand-mark">A</span>
-      <span><b>Aljory Cleaning</b><small>Cleaning &amp; Building Maintenance — Dubai</small></span>
+    <a class="brand" href="#top" id="brand-home" aria-label="Aljory Cleaning Services — home">
+      <span class="brand-logo"><img src="logo.png" alt="Aljory Cleaning Services"></span>
     </a>
     <nav class="nav-links">
       <a href="#services" class="nav-home">Services</a>
@@ -150,6 +160,7 @@
 <div id="home-view">
   <div class="hero">
     <div class="wrap" style="text-align:center">
+      <span class="hero-logo"><img src="logo.png" alt="Aljory Cleaning Services"></span>
       <h1 style="max-width:760px;margin:0 auto 22px">Aljory Cleaning Services for homes and buildings in Dubai</h1>
       <div class="location-box">
         <label for="hero-location">Where would you like to receive your service?</label>
@@ -201,6 +212,7 @@
 
   <section id="contact">
     <div class="wrap">
+      <span class="contact-logo"><img src="logo.png" alt="Aljory Cleaning Services"></span>
       <h2>Contact us</h2>
       <p class="sub">Questions or a booking? Message us on WhatsApp or send an email.</p>
       <div class="contact-cards">
@@ -223,6 +235,7 @@
 <div id="booking-view">
   <div class="wrap">
     <button class="back-link" id="back-to-services" type="button">&#8592; All services</button>
+    <span class="booking-logo"><img src="logo.png" alt="Aljory Cleaning Services"></span>
     <p class="step-label" id="bv-step-label">Step 1 of 4</p>
     <h1 class="booking-title" id="bv-title"></h1>
     <p class="booking-sub" id="bv-subtitle"></p>
@@ -365,7 +378,8 @@
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap" style="flex-direction:column;align-items:flex-start">
+    <span class="footer-logo"><img src="logo.png" alt="Aljory Cleaning Services"></span>
     <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Dubai.</span>
     <span>WhatsApp +971 50 383 6250</span>
   </div>
