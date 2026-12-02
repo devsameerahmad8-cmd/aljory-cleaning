@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aljory Cleaning Services — Cleaning &amp; Building Maintenance in Dubai</title>
+<meta name="description" content="Aljory Cleaning Services for homes and buildings in Dubai. Book tiling, plumbing, painting, cleaning and maintenance in Dubai. Book on WhatsApp.">
+<style>
+  :root{
+    --navy:#0f2a44; --navy2:#163a5c; --teal:#0e8a7b; --teal-light:#e6f4f1;
+    --sand:#c6a15b; --ink:#1c2b3a; --muted:#5a6b7c; --line:#dfe7ee; --bg:#f6f8fa; --white:#fff;
+    --yellow:#f5c518; --yellow-d:#e0ae00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--teal)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+  .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--teal);display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+  .brand b{font-size:19px;letter-spacing:.2px}
+  .brand small{display:block;font-size:12px;color:#bcd2e0;font-weight:400}
+  .nav-links{display:flex;gap:20px;align-items:center}
+  .nav-links a{color:#dbe8f2;text-decoration:none;font-size:15px}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:#0b7265}
+  .btn.gold{background:var(--sand);color:#1c2b3a}
+  .btn.gold:hover{background:#b8934d}
+  .btn.small{padding:9px 16px;font-size:14px}
+  .btn.yellow{background:var(--yellow);color:#1c2b3a;width:100%;padding:14px;font-size:17px;border-radius:12px}
+  .btn.yellow:hover{background:var(--yellow-d)}
+  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--teal) 130%);color:#fff;padding:64px 0 72px}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 14px}
+  .hero p.lead{font-size:19px;color:#d5e5ef;max-width:640px;margin-bottom:26px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;color:#a9c4d6;font-size:14px}
+  .location-box{background:#fff;border-radius:14px;padding:18px 20px;max-width:640px;margin:0 auto 26px;text-align:left;color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .location-box label{font-size:15px;font-weight:700;color:var(--navy);display:block;margin-bottom:10px}
+  .location-row{display:flex;gap:10px}
+  .location-row input{flex:1}
+  .location-row .btn{white-space:nowrap}
+  .location-hint{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+  @media (max-width:640px){ .location-row{flex-direction:column} }
+  section{padding:56px 0}
+  h2{font-size:30px;color:var(--navy);margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .card:hover{border-color:var(--teal);box-shadow:0 6px 20px rgba(15,42,68,.12)}
+  .card .icon{width:46px;height:46px;border-radius:12px;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:14px}
+  .card h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+  .card p{font-size:15px;color:var(--muted)}
+  .card .price-tag{margin-top:12px;font-weight:700;color:var(--teal);font-size:15px}
+  .card .price-tag span{font-weight:400;color:var(--muted);font-size:13px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+  .step h3{font-size:17px;color:var(--navy);margin-bottom:6px}
+  .step p{font-size:15px;color:var(--muted)}
+  .areas{display:flex;gap:12px;flex-wrap:wrap}
+  .area{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;color:var(--navy)}
+  .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .contact-card{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
+  .contact-card h3{margin-bottom:6px}
+  .contact-card p{color:#c8dbe8}
+  .contact-card a{color:#fff;font-weight:700}
+  footer{background:var(--navy);color:#a9c4d6;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  /* ---- Booking page (Step 1 of 4 layout, same as live site) ---- */
+  #booking-view{display:none;padding:32px 0 56px}
+  .back-link{background:none;border:0;color:var(--navy);font:inherit;font-size:15px;cursor:pointer;padding:0;margin-bottom:6px}
+  .back-link:hover{text-decoration:underline}
+  .step-label{font-size:14px;color:var(--muted);margin-bottom:2px}
+  .booking-title{font-size:28px;color:var(--navy);line-height:1.25}
+  .booking-sub{color:var(--muted);margin:4px 0 24px}
+  .booking-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+  @media (max-width:820px){ .booking-layout{grid-template-columns:1fr} }
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+  .panel h3{font-size:17px;color:var(--navy);margin-bottom:14px}
+  .price-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .price-row:last-child{border-bottom:0}
+  .price-row b{white-space:nowrap}
+  .price-note{font-size:13px;color:var(--muted);margin-top:10px}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border:1.5px solid #c8d4de;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+  .pill:hover{border-color:var(--teal)}
+  .pill.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
+  .num-row{display:flex;gap:8px;flex-wrap:wrap}
+  .day-row{display:flex;gap:10px;flex-wrap:wrap}
+  .day-chip{width:64px;border:1.5px solid #c8d4de;background:#fff;border-radius:12px;padding:10px 0;font:inherit;cursor:pointer;text-align:center}
+  .day-chip b{display:block;font-size:17px;color:var(--navy)}
+  .day-chip span{font-size:13px;color:var(--muted)}
+  .day-chip:hover{border-color:var(--teal)}
+  .day-chip.active{background:var(--teal-light);border-color:var(--teal)}
+  .day-chip.active b,.day-chip.active span{color:var(--teal)}
+  .slot-row{display:flex;gap:10px;flex-wrap:wrap}
+  .slot{border:1.5px solid #c8d4de;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+  .slot:hover{border-color:var(--teal)}
+  .slot.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
+  .num{width:42px;height:42px;border-radius:50%;border:1.5px solid #c8d4de;background:#fff;font:inherit;font-size:15px;cursor:pointer}
+  .num:hover{border-color:var(--teal)}
+  .num.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
+  .field-label{font-size:15px;font-weight:700;color:var(--navy);display:block;margin-bottom:10px}
+  .field-label .q{color:var(--muted);font-weight:400}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #c8d4de;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+  textarea{resize:vertical;min-height:90px}
+  .offer-box{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .offer-box .tag{font-size:20px}
+  .offer-box b{display:block;color:var(--navy)}
+  .offer-box .code{color:var(--muted);font-size:14px}
+  .offer-box .code b{display:inline;color:var(--ink)}
+  .offer-apply{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .offer-apply.applied{background:var(--navy)}
+  .fuel-note{background:#e8f4fd;border-radius:10px;padding:12px 14px;font-size:14px;color:#24506e;margin-top:14px}
+  .detail-row,.sum-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
+  .detail-row span:first-child{color:var(--muted)}
+  .sum-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;color:var(--navy);font-size:17px}
+  .wizard-nav{display:flex;gap:12px;margin-top:4px}
+  .wizard-nav .btn{flex:1}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .full{grid-column:1 / -1}
+  .form-note{font-size:14px;color:var(--muted)}
+  .review-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+  .review-box div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+  .review-box div span:first-child{color:var(--muted)}
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .form-grid{grid-template-columns:1fr}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" id="brand-home">
+      <span class="brand-mark">A</span>
+      <span><b>Aljory Cleaning</b><small>Cleaning &amp; Building Maintenance — Dubai</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services" class="nav-home">Services</a>
+      <a href="#how" class="nav-home">How it works</a>
+      <a href="#areas" class="nav-home">Areas</a>
+      <a href="#contact" class="nav-home">Contact</a>
+    </nav>
+    <a class="btn small" href="https://wa.me/971523516186?text=Hello%20Aljory%20Cleaning%2C%20I%20would%20like%20to%20book%20a%20cleaning%20service." target="_blank" rel="noopener">Book on WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<div id="home-view">
+  <div class="hero">
+    <div class="wrap" style="text-align:center">
+      <h1 style="max-width:760px;margin:0 auto 22px">Aljory Cleaning Services for homes and buildings in Dubai</h1>
+      <div class="location-box">
+        <label for="hero-location">Where would you like to receive your service?</label>
+        <div class="location-row">
+          <input type="text" id="hero-location" placeholder="Search for a Dubai area, street name, landmark...">
+          <button type="button" class="btn small" id="set-location">Set my location</button>
+        </div>
+        <p class="location-hint" id="location-hint"></p>
+      </div>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href="https://wa.me/971523516186?text=Hello%20Aljory%20Cleaning%2C%20I%20would%20like%20to%20book%20a%20cleaning%20service." target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn gold" href="#services">See our services</a>
+      </div>
+      <p class="hero-note">Dubai only &nbsp;|&nbsp; WhatsApp +971 52 351 6186</p>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 style="text-align:center">Leave your to-do list to us!</h2>
+      <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Book tiling, plumbing, painting, cleaning and maintenance:</p>
+      <div class="grid" id="service-grid"><!-- service cards are rendered by JS --></div>
+      <p class="sub" style="text-align:center;margin:18px auto 0;font-size:14px">Tap a service to see its price and book it.</p>
+    </div>
+  </section>
+
+  <section id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>How booking works</h2>
+      <p class="sub">Four simple steps — no account, no app, just WhatsApp.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Pick a service</h3><p>Choose the service you need and set the hours and professionals.</p></div>
+        <div class="step"><div class="n">2</div><h3>Pick a date and time</h3><p>Choose the day and time that suits you.</p></div>
+        <div class="step"><div class="n">3</div><h3>Tell us where and who</h3><p>Share your Dubai address, your name and phone number.</p></div>
+        <div class="step"><div class="n">4</div><h3>Confirm on WhatsApp</h3><p>We confirm your booking on WhatsApp and the team comes as agreed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Service areas</h2>
+      <p class="sub">We work in Dubai only.</p>
+      <div class="areas">
+        <span class="area">Dubai</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <p class="sub">Questions or a booking? Message us on WhatsApp or send an email.</p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <h3>WhatsApp</h3>
+          <p>Fastest way to book.</p>
+          <p><a href="https://wa.me/971523516186" target="_blank" rel="noopener">+971 52 351 6186</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p>For enquiries and bookings.</p>
+          <p><a href="mailto:devsameerahmad8@gmail.com">devsameerahmad8@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /home-view -->
+
+<!-- ============ Per-service booking page (opens when a service is clicked) ============ -->
+<div id="booking-view">
+  <div class="wrap">
+    <button class="back-link" id="back-to-services" type="button">&#8592; All services</button>
+    <p class="step-label" id="bv-step-label">Step 1 of 4</p>
+    <h1 class="booking-title" id="bv-title"></h1>
+    <p class="booking-sub" id="bv-subtitle"></p>
+
+    <!-- STEP 1 : price, location, hours, professionals, materials, instructions -->
+    <div id="bv-step1">
+      <div class="booking-layout">
+        <div>
+          <div class="panel">
+            <h3>Price list</h3>
+            <div id="bv-price-list"></div>
+            <p class="price-note" id="bv-price-note"></p>
+          </div>
+
+          <div class="panel">
+            <span class="field-label">Where do you need the service?</span>
+            <div class="pill-row" id="bv-location">
+              <button type="button" class="pill active" data-loc="in">In the city</button>
+              <button type="button" class="pill" data-loc="out">Out of the city</button>
+            </div>
+          </div>
+
+          <div class="panel" id="bv-offer-panel" style="display:none">
+            <span class="field-label">Exclusive offer for you!</span>
+            <div class="offer-box">
+              <div><span class="tag">&#127873;</span> <b id="bv-offer-text"></b>
+              <span class="code">Code: <b id="bv-offer-code"></b></span></div>
+              <button type="button" class="offer-apply" id="bv-offer-apply">Apply</button>
+            </div>
+            <p class="price-note" id="bv-offer-note" style="display:none">Offer applied — we will confirm the discount on WhatsApp.</p>
+          </div>
+
+          <div class="panel">
+            <span class="field-label">How many hours do you need your professional to stay? <span class="q">(?)</span></span>
+            <div class="num-row" id="bv-hours"></div>
+          </div>
+
+          <div class="panel">
+            <span class="field-label">How many professionals do you need?</span>
+            <div class="num-row" id="bv-pros"></div>
+          </div>
+
+          <div class="panel" id="bv-materials-panel" style="display:none">
+            <span class="field-label">Need cleaning materials?</span>
+            <div class="pill-row" id="bv-materials">
+              <button type="button" class="pill active" data-mat="no">No, I have them</button>
+              <button type="button" class="pill" data-mat="yes">Yes, please - AED 5</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="field-label">Any instructions or special requirements?</span>
+            <textarea id="bv-instructions" placeholder="Example: Key under the mat, extra rooms, access notes..."></textarea>
+            <p class="fuel-note" id="bv-fuel-note" style="display:none">First booking? Your fuel surcharge fee is on us. Enjoy!</p>
+          </div>
+
+          <button class="btn yellow" type="button" id="bv-next1">Next</button>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3>Booking Details</h3>
+            <div class="detail-row"><span>Service</span><b id="bd-service"></b></div>
+            <div class="detail-row"><span>Duration</span><span id="bd-duration"></span></div>
+            <div class="detail-row"><span>Number of Professionals</span><span id="bd-pros"></span></div>
+            <div class="detail-row"><span>Location</span><span id="bd-location"></span></div>
+            <div class="detail-row" id="bd-material-row" style="display:none"><span>Material</span><span id="bd-material"></span></div>
+          </div>
+          <div class="panel">
+            <h3>Payment Summary</h3>
+            <div id="bv-summary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 : when should we come? (same layout as the live site) -->
+    <div id="bv-step2" style="display:none">
+      <div class="booking-layout">
+        <div>
+          <div class="panel">
+            <span class="field-label">When should we come?</span>
+            <div class="day-row" id="bv-days"></div>
+          </div>
+          <div class="panel">
+            <span class="field-label">What time works?</span>
+            <div class="slot-row" id="bv-times"></div>
+          </div>
+          <div class="wizard-nav">
+            <button class="btn ghost" type="button" id="bv-back2">Back</button>
+            <button class="btn yellow" type="button" id="bv-next2">Next</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>Booking Details</h3>
+            <div class="detail-row"><span>Service</span><b id="bd2-service"></b></div>
+            <div class="detail-row"><span>Duration</span><span id="bd2-duration"></span></div>
+            <div class="detail-row"><span>Number of Professionals</span><span id="bd2-pros"></span></div>
+            <div class="detail-row"><span>Location</span><span id="bd2-location"></span></div>
+            <div class="detail-row" id="bd2-material-row" style="display:none"><span>Material</span><span id="bd2-material"></span></div>
+          </div>
+          <div class="panel">
+            <h3>Payment Summary</h3>
+            <div id="bv-summary2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 (final) : where should we come? — name, phone, address -->
+    <div id="bv-step3" style="display:none">
+      <div class="booking-layout">
+        <div>
+          <div class="panel">
+            <span class="field-label">Where should we come?</span>
+            <div class="form-grid" style="grid-template-columns:1fr">
+              <label class="field-label">Your name<input type="text" id="bv-name" required placeholder="Full name"></label>
+              <label class="field-label">Phone number<input type="tel" id="bv-phone" required placeholder="05x xxx xxxx"></label>
+              <label class="field-label">Address<input type="text" id="bv-address" required placeholder="Building, street, area"></label>
+            </div>
+            <div class="wizard-nav">
+              <button class="btn ghost" type="button" id="bv-back3">Back</button>
+              <button class="btn yellow" type="button" id="bv-confirm3">Confirm booking</button>
+            </div>
+            <p class="form-note" style="margin-top:12px">Confirming opens WhatsApp to +971 52 351 6186 with your full booking written out. Nothing is saved on this page.</p>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>Booking Details</h3>
+            <div class="detail-row"><span>Service</span><b id="bd3-service"></b></div>
+            <div class="detail-row"><span>Duration</span><span id="bd3-duration"></span></div>
+            <div class="detail-row"><span>Number of Professionals</span><span id="bd3-pros"></span></div>
+            <div class="detail-row"><span>Location</span><span id="bd3-location"></span></div>
+            <div class="detail-row" id="bd3-material-row" style="display:none"><span>Material</span><span id="bd3-material"></span></div>
+            <div class="detail-row"><span>Date</span><span id="bd3-date"></span></div>
+            <div class="detail-row"><span>Time</span><span id="bd3-time"></span></div>
+          </div>
+          <div class="panel">
+            <h3>Payment Summary</h3>
+            <div id="bv-summary3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /booking-view -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Dubai.</span>
+    <span>WhatsApp +971 52 351 6186</span>
+  </div>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// Prices — read from the live Aljory site (https://aljory-cleaning.vercel.app)
+// on 2026-12-03, booking page for each service, fetched as text only.
+// - Buildings Cleaning: full price list + offer, verified on its booking page.
+// - Tiling, Plumbing, AC, Carpentry, Wallpaper, Painting, Electrical:
+//   live text fetch showed only "Price: 30 AED" — no breakdown, no offer,
+//   no materials price. Rate AED 30 is used for the total, as listed.
+// - False Ceiling, Plaster, Electromechanical: booking pages returned no
+//   extractable content, so NO price was verified — price on request.
+// Do not invent prices for those three.
+// ---------------------------------------------------------------------------
+var SERVICES = [
+  { id:'buildings-cleaning', icon:'B', name:'Buildings Cleaning Services',
+    desc:'Cleaning for residential and commercial buildings, including common areas, entrances and shared spaces.',
+    rate:30, outRate:40, materials:5,
+    priceList:[['In the city','AED 30 per hour'],['Materials','AED 5'],['Out of the city','AED 40 per hour']],
+    priceNote:'Prices as listed on the live Aljory site for this service.',
+    offer:{text:'150 OFF your first 3 bookings!', code:'50X3'}, fuelNote:true },
+  { id:'floor-wall-tiling', icon:'T', name:'Floor & Wall Tiling Works',
+    desc:'Floor and wall tiling for kitchens, bathrooms and other rooms, fitted neatly and finished properly.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'plumbing-sanitary', icon:'P', name:'Plumbing & Sanitary Installation',
+    desc:'Plumbing and sanitary work — taps, sinks, toilets and water fittings, installed and repaired.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'false-ceiling', icon:'F', name:'False Ceiling & Light Partitions Installation',
+    desc:'False ceilings and light partitions, installed to give rooms a clean, finished look.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    offer:null, fuelNote:false },
+  { id:'air-conditioning', icon:'A', name:'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
+    desc:'Installation and maintenance of air conditioning, ventilation and air filtration systems, so they run clean and cool.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'carpentry-flooring', icon:'C', name:'Carpentry & wood Flooring Works',
+    desc:'Carpentry and wood flooring — repairs, fittings, shelves and wood floors for your home.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'wallpaper-fixing', icon:'W', name:'Wallpaper Fixing Works',
+    desc:'Wallpaper fixing for homes and buildings, hung neatly for a fresh finish.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'plaster-works', icon:'Pl', name:'Plaster Works',
+    desc:'Plaster work for walls and ceilings, prepared and finished smoothly.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    offer:null, fuelNote:false },
+  { id:'painting-contracting', icon:'Pa', name:'Painting Contracting',
+    desc:'Interior and exterior painting for homes and buildings, with neat preparation and a clean finish.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'electrical-fittings', icon:'E', name:'Electrical Fittings & Fixtures Repairing & Maintenance',
+    desc:'Repair and maintenance of electrical fittings and fixtures — lights, switches, sockets and fittings, done safely.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    offer:null, fuelNote:false },
+  { id:'electromechanical', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
+    desc:'Installation and maintenance of electromechanical equipment for homes and buildings.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    offer:null, fuelNote:false }
+];
+
+var WA = 'https://wa.me/971523516186?text=';
+var state = null;
+
+function money(n){ return 'AED ' + n.toFixed(2); }
+
+// ---- Render service grid (clicking a card opens its booking page) ----
+(function renderGrid(){
+  var grid = document.getElementById('service-grid');
+  SERVICES.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.setAttribute('data-service', s.id);
+    var tag = s.rate ? 'AED ' + s.rate + ' <span>as listed</span>'
+                     : 'Price on request <span>confirm on WhatsApp</span>';
+    b.innerHTML = '<div class="icon">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price-tag">'+tag+'</div>';
+    b.addEventListener('click', function(){ openBooking(s.id); });
+    grid.appendChild(b);
+  });
+})();
+
+function currentRate(){
+  if (!state || state.svc.rate == null) return null;
+  return (state.loc === 'out' && state.svc.outRate) ? state.svc.outRate : state.svc.rate;
+}
+
+function updateSummary(){
+  var s = state.svc, rate = currentRate();
+  document.getElementById('bd-service').textContent = s.name;
+  document.getElementById('bd-duration').textContent = state.hours + (state.hours === 1 ? ' hour' : ' hours');
+  document.getElementById('bd-pros').textContent = state.pros;
+  document.getElementById('bd-location').textContent = state.loc === 'in' ? 'In the city' : 'Out of the city';
+  // Mirror the same details into the Step 2 and Step 3 right columns.
+  ['service','duration','pros','location'].forEach(function(k){
+    var el = document.getElementById('bd2-' + k);
+    if (el) el.textContent = document.getElementById('bd-' + k).textContent;
+    var el3 = document.getElementById('bd3-' + k);
+    if (el3) el3.textContent = document.getElementById('bd-' + k).textContent;
+  });
+  var matRow3 = document.getElementById('bd3-material-row');
+  var d3 = document.getElementById('bd3-date'); if (d3) d3.textContent = state.date || '—';
+  var t3 = document.getElementById('bd3-time'); if (t3) t3.textContent = state.time || '—';
+  var matRow2 = document.getElementById('bd2-material-row');
+  var matRow = document.getElementById('bd-material-row');
+  if (s.materials) { matRow.style.display = ''; document.getElementById('bd-material').textContent = state.materials ? 'Yes' : 'No';
+    if (matRow2) { matRow2.style.display = ''; document.getElementById('bd2-material').textContent = state.materials ? 'Yes' : 'No'; }
+    if (matRow3) { matRow3.style.display = ''; document.getElementById('bd3-material').textContent = state.materials ? 'Yes' : 'No'; } }
+  else { matRow.style.display = 'none'; if (matRow2) matRow2.style.display = 'none'; if (matRow3) matRow3.style.display = 'none'; }
+
+  var sum = document.getElementById('bv-summary');
+  if (rate == null) {
+    sum.innerHTML = '<div class="sum-row"><span>Price</span><b>Price on request</b></div>'
+      + '<div class="sum-row"><span>' + state.hours + ' hours x ' + state.pros + '</span><span>To be confirmed</span></div>'
+      + '<div class="sum-row total"><span>Total</span><span>To be confirmed on WhatsApp</span></div>';
+    var sum2a = document.getElementById('bv-summary2');
+    if (sum2a) sum2a.innerHTML = sum.innerHTML;
+    var sum3a = document.getElementById('bv-summary3');
+    if (sum3a) sum3a.innerHTML = sum.innerHTML;
+    return;
+  }
+  var subtotal = state.hours * state.pros * rate;
+  var mat = (s.materials && state.materials) ? s.materials : 0;
+  var total = subtotal + mat;
+  var html = '<div class="sum-row"><span>' + (state.loc === 'out' && s.outRate ? 'Out of the city' : 'In the city') + '</span><span>' + money(rate) + ' / hour</span></div>'
+    + '<div class="sum-row"><span>' + state.hours + ' hours x ' + state.pros + '</span><span>' + money(subtotal) + '</span></div>';
+  if (mat) html += '<div class="sum-row"><span>Materials</span><span>' + money(mat) + '</span></div>';
+  html += '<div class="sum-row total"><span>Total</span><span>' + money(total) + '</span></div>';
+  sum.innerHTML = html;
+  var sum2b = document.getElementById('bv-summary2');
+  if (sum2b) sum2b.innerHTML = html;
+  var sum3b = document.getElementById('bv-summary3');
+  if (sum3b) sum3b.innerHTML = html;
+}
+
+function setPills(containerId, value, attr){
+  var btns = document.querySelectorAll('#' + containerId + ' .pill');
+  btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute(attr) === value); });
+}
+function setNums(containerId, value){
+  var btns = document.querySelectorAll('#' + containerId + ' .num');
+  btns.forEach(function(b){ b.classList.toggle('active', parseInt(b.textContent, 10) === value); });
+}
+function buildNums(containerId, max, value, onPick){
+  var c = document.getElementById(containerId); c.innerHTML = '';
+  for (var i = 1; i <= max; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'num' + (n === value ? ' active' : ''); b.textContent = n;
+      b.addEventListener('click', function(){ onPick(n); setNums(containerId, n); updateSummary(); });
+      c.appendChild(b);
+    })(i);
+  }
+}
+
+var TIME_SLOTS = ['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'];
+var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDay(d){ return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+function buildStep2(){
+  // Date chips: the real next 7 days from today, first day selected.
+  var daysEl = document.getElementById('bv-days'); daysEl.innerHTML = '';
+  var today = new Date();
+  for (var i = 0; i < 7; i++) {
+    (function(offset){
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      var label = fmtDay(d);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'day-chip' + (offset === 0 ? ' active' : '');
+      b.innerHTML = '<span>' + DAYS[d.getDay()] + '</span><b>' + d.getDate() + '</b>';
+      b.addEventListener('click', function(){
+        state.date = label;
+        document.querySelectorAll('#bv-days .day-chip').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+      });
+      daysEl.appendChild(b);
+    })(i);
+  }
+  state.date = fmtDay(today);
+  // Time slots: 8:00 AM, 10:00 AM, 12:00 PM, 2:00 PM, 4:00 PM, 6:00 PM.
+  var timesEl = document.getElementById('bv-times'); timesEl.innerHTML = '';
+  state.time = '';
+  TIME_SLOTS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot'; b.textContent = t;
+    b.addEventListener('click', function(){
+      state.time = t;
+      document.querySelectorAll('#bv-times .slot').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+    });
+    timesEl.appendChild(b);
+  });
+}
+
+function openBooking(id){
+  var svc = SERVICES.find(function(s){ return s.id === id; });
+  state = { svc: svc, loc: 'in', hours: 2, pros: 1, materials: false, offerApplied: false,
+            date: '', time: '', address: '', name: '', phone: '',
+            instructions: '' };
+  document.getElementById('bv-title').textContent = svc.name;
+  document.getElementById('bv-subtitle').textContent = 'Book ' + svc.name + ' with Aljory Cleaning Services in Dubai';
+  // Price list
+  var pl = document.getElementById('bv-price-list');
+  pl.innerHTML = svc.priceList.length
+    ? svc.priceList.map(function(r){ return '<div class="price-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('')
+    : '<div class="price-row"><span>Price</span><b>Price on request</b></div>';
+  document.getElementById('bv-price-note').textContent = svc.priceNote;
+  // Offer (only if the live site has one for this service)
+  var offerPanel = document.getElementById('bv-offer-panel');
+  if (svc.offer) {
+    offerPanel.style.display = '';
+    document.getElementById('bv-offer-text').textContent = svc.offer.text;
+    document.getElementById('bv-offer-code').textContent = svc.offer.code;
+    document.getElementById('bv-offer-apply').textContent = 'Apply';
+    document.getElementById('bv-offer-apply').classList.remove('applied');
+    document.getElementById('bv-offer-note').style.display = 'none';
+  } else { offerPanel.style.display = 'none'; }
+  // Materials (only where the live site prices materials)
+  document.getElementById('bv-materials-panel').style.display = svc.materials ? '' : 'none';
+  document.getElementById('bv-fuel-note').style.display = svc.fuelNote ? '' : 'none';
+  // Selectors
+  setPills('bv-location', 'in', 'data-loc');
+  buildNums('bv-hours', 8, 2, function(n){ state.hours = n; });
+  buildNums('bv-pros', 4, 1, function(n){ state.pros = n; });
+  buildStep2();
+  document.getElementById('bv-instructions').value = '';
+  showStep(1);
+  updateSummary();
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('booking-view').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showStep(n){
+  [1,2,3].forEach(function(i){
+    document.getElementById('bv-step' + i).style.display = (i === n) ? '' : 'none';
+  });
+  document.getElementById('bv-step-label').textContent = 'Step ' + n + ' of 4';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showHome(){
+  document.getElementById('booking-view').style.display = 'none';
+  document.getElementById('home-view').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('back-to-services').addEventListener('click', showHome);
+document.getElementById('brand-home').addEventListener('click', function(e){ e.preventDefault(); showHome(); });
+document.querySelectorAll('.nav-home').forEach(function(a){
+  a.addEventListener('click', function(){ showHome(); });
+});
+
+document.querySelectorAll('#bv-location .pill').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.loc = b.getAttribute('data-loc');
+    setPills('bv-location', state.loc, 'data-loc');
+    updateSummary();
+  });
+});
+document.querySelectorAll('#bv-materials .pill').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.materials = b.getAttribute('data-mat') === 'yes';
+    setPills('bv-materials', state.materials ? 'yes' : 'no', 'data-mat');
+    updateSummary();
+  });
+});
+document.getElementById('bv-offer-apply').addEventListener('click', function(){
+  state.offerApplied = !state.offerApplied;
+  this.textContent = state.offerApplied ? 'Applied' : 'Apply';
+  this.classList.toggle('applied', state.offerApplied);
+  document.getElementById('bv-offer-note').style.display = state.offerApplied ? '' : 'none';
+});
+document.getElementById('bv-instructions').addEventListener('input', function(){
+  state.instructions = this.value;
+});
+
+document.getElementById('bv-next1').addEventListener('click', function(){ state.instructions = document.getElementById('bv-instructions').value.trim(); showStep(2); });
+document.getElementById('bv-back2').addEventListener('click', function(){ showStep(1); });
+document.getElementById('bv-next2').addEventListener('click', function(){
+  if (!state.time) { alert('Please choose a time slot.'); return; }
+  updateSummary(); // fills Step 3 Booking Details (incl. Date and Time) and Payment Summary
+  showStep(3);
+});
+document.getElementById('bv-back3').addEventListener('click', function(){ showStep(2); });
+// Step 3 is the final step: Confirm booking opens WhatsApp with the full booking.
+document.getElementById('bv-confirm3').addEventListener('click', function(){
+  state.address = document.getElementById('bv-address').value.trim();
+  state.name = document.getElementById('bv-name').value.trim();
+  state.phone = document.getElementById('bv-phone').value.trim();
+  if (!state.name) { alert('Please enter your name.'); return; }
+  if (!state.phone) { alert('Please enter your phone number.'); return; }
+  if (!state.address) { alert('Please enter your address.'); return; }
+  var s = state.svc, rate = currentRate();
+  var total = rate == null ? 'Price on request — to be confirmed on WhatsApp'
+    : money(state.hours * state.pros * rate + ((s.materials && state.materials) ? s.materials : 0));
+  var lines = [
+    'Hello Aljory Cleaning, I would like to book a service.',
+    '',
+    'Service: ' + s.name,
+    'Location: ' + (state.loc === 'in' ? 'In the city' : 'Out of the city'),
+    'Duration: ' + state.hours + (state.hours === 1 ? ' hour' : ' hours'),
+    'Number of Professionals: ' + state.pros,
+    'Need cleaning materials: ' + (s.materials ? (state.materials ? 'Yes' : 'No') : '—'),
+    'Date: ' + (state.date || '—'),
+    'Time: ' + (state.time || '—'),
+    'Name: ' + state.name,
+    'Phone: ' + state.phone,
+    'Address: ' + state.address + ', Dubai',
+    'Instructions: ' + (state.instructions || '—'),
+    'Total: ' + total
+  ];
+  if (state.offerApplied && s.offer) lines.push('Offer: ' + s.offer.text + ' — Code: ' + s.offer.code);
+  window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
+});
+
+// Hero location search: carries the typed Dubai area into the booking address field.
+(function () {
+  var input = document.getElementById('hero-location');
+  var hint = document.getElementById('location-hint');
+  function useLocation(text) {
+    if (!text) { hint.textContent = 'Type an area, street name or landmark first.'; return; }
+    document.getElementById('bv-address').value = text;
+    hint.textContent = 'Location set: ' + text + ' — tap a service below to book.';
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  }
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); useLocation(input.value.trim()); }
+  });
+  document.getElementById('set-location').addEventListener('click', function () {
+    if (input.value.trim()) { useLocation(input.value.trim()); return; }
+    if (!navigator.geolocation) { hint.textContent = 'Type an area, street name or landmark first.'; return; }
+    hint.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(function () {
+      useLocation('My current location');
+    }, function () {
+      hint.textContent = 'Location not allowed — type an area, street name or landmark instead.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
