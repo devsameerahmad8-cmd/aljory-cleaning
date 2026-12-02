@@ -48,8 +48,10 @@
   h2{font-size:30px;color:var(--navy);margin-bottom:8px}
   .sub{color:var(--muted);margin-bottom:28px;max-width:720px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
   .card:hover{border-color:var(--teal);box-shadow:0 6px 20px rgba(15,42,68,.12)}
+  .card-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dfe7ee}
+  .card-body{padding:22px}
   .card .icon{width:46px;height:46px;border-radius:12px;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:14px}
   .card h3{font-size:18px;color:var(--navy);margin-bottom:6px}
   .card p{font-size:15px;color:var(--muted)}
@@ -107,13 +109,6 @@
   .field-label .q{color:var(--muted);font-weight:400}
   input,select,textarea{width:100%;padding:12px;border:1px solid #c8d4de;border-radius:10px;font:inherit;font-size:15px;background:#fff}
   textarea{resize:vertical;min-height:90px}
-  .offer-box{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .offer-box .tag{font-size:20px}
-  .offer-box b{display:block;color:var(--navy)}
-  .offer-box .code{color:var(--muted);font-size:14px}
-  .offer-box .code b{display:inline;color:var(--ink)}
-  .offer-apply{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
-  .offer-apply.applied{background:var(--navy)}
   .fuel-note{background:#e8f4fd;border-radius:10px;padding:12px 14px;font-size:14px;color:#24506e;margin-top:14px}
   .detail-row,.sum-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
   .detail-row span:first-child{color:var(--muted)}
@@ -250,16 +245,6 @@
             </div>
           </div>
 
-          <div class="panel" id="bv-offer-panel" style="display:none">
-            <span class="field-label">Exclusive offer for you!</span>
-            <div class="offer-box">
-              <div><span class="tag">&#127873;</span> <b id="bv-offer-text"></b>
-              <span class="code">Code: <b id="bv-offer-code"></b></span></div>
-              <button type="button" class="offer-apply" id="bv-offer-apply">Apply</button>
-            </div>
-            <p class="price-note" id="bv-offer-note" style="display:none">Offer applied — we will confirm the discount on WhatsApp.</p>
-          </div>
-
           <div class="panel">
             <span class="field-label">How many hours do you need your professional to stay? <span class="q">(?)</span></span>
             <div class="num-row" id="bv-hours"></div>
@@ -390,78 +375,78 @@
 // ---------------------------------------------------------------------------
 // Prices — read from the live Aljory site (https://aljory-cleaning.vercel.app)
 // on 2026-12-03, booking page for each service, fetched as text only.
-// - Buildings Cleaning: full price list + offer, verified on its booking page.
+// - Buildings Cleaning: full price list verified on its booking page.
 // - Tiling, Plumbing, AC, Carpentry, Wallpaper, Painting, Electrical:
-//   live text fetch showed only "Price: 30 AED" — no breakdown, no offer,
+//   live text fetch showed only "Price: 30 AED" — no breakdown, no promo,
 //   no materials price. Rate AED 30 is used for the total, as listed.
 // - False Ceiling, Plaster, Electromechanical: booking pages returned no
 //   extractable content, so NO price was verified — price on request.
 // Do not invent prices for those three.
 // ---------------------------------------------------------------------------
 var SERVICES = [
-  { id:'buildings-cleaning', icon:'B', name:'Buildings Cleaning Services',
+  { id:'buildings-cleaning', img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80&auto=format&fit=crop', icon:'B', name:'Buildings Cleaning Services',
     desc:'Cleaning for residential and commercial buildings, including common areas, entrances and shared spaces.',
     rate:30, outRate:40, materials:5,
     priceList:[['In the city','AED 30 per hour'],['Materials','AED 5'],['Out of the city','AED 40 per hour']],
     priceNote:'Prices as listed on the live Aljory site for this service.',
-    offer:{text:'150 OFF your first 3 bookings!', code:'50X3'}, fuelNote:true },
-  { id:'floor-wall-tiling', icon:'T', name:'Floor & Wall Tiling Works',
+    fuelNote:true },
+  { id:'floor-wall-tiling', img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80&auto=format&fit=crop', icon:'T', name:'Floor & Wall Tiling Works',
     desc:'Floor and wall tiling for kitchens, bathrooms and other rooms, fitted neatly and finished properly.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'plumbing-sanitary', icon:'P', name:'Plumbing & Sanitary Installation',
+    fuelNote:false },
+  { id:'plumbing-sanitary', img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80&auto=format&fit=crop', icon:'P', name:'Plumbing & Sanitary Installation',
     desc:'Plumbing and sanitary work — taps, sinks, toilets and water fittings, installed and repaired.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'false-ceiling', icon:'F', name:'False Ceiling & Light Partitions Installation',
+    fuelNote:false },
+  { id:'false-ceiling', img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80&auto=format&fit=crop', icon:'F', name:'False Ceiling & Light Partitions Installation',
     desc:'False ceilings and light partitions, installed to give rooms a clean, finished look.',
     rate:null, outRate:null, materials:null,
     priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
-    offer:null, fuelNote:false },
-  { id:'air-conditioning', icon:'A', name:'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
+    fuelNote:false },
+  { id:'air-conditioning', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/5085Installation_of_air_conditioners_in_the_Philippines_01.jpg/960px-5085Installation_of_air_conditioners_in_the_Philippines_01.jpg', icon:'A', name:'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
     desc:'Installation and maintenance of air conditioning, ventilation and air filtration systems, so they run clean and cool.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'carpentry-flooring', icon:'C', name:'Carpentry & wood Flooring Works',
+    fuelNote:false },
+  { id:'carpentry-flooring', img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop', icon:'C', name:'Carpentry & wood Flooring Works',
     desc:'Carpentry and wood flooring — repairs, fittings, shelves and wood floors for your home.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'wallpaper-fixing', icon:'W', name:'Wallpaper Fixing Works',
+    fuelNote:false },
+  { id:'wallpaper-fixing', img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop', icon:'W', name:'Wallpaper Fixing Works',
     desc:'Wallpaper fixing for homes and buildings, hung neatly for a fresh finish.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'plaster-works', icon:'Pl', name:'Plaster Works',
+    fuelNote:false },
+  { id:'plaster-works', img:'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80&auto=format&fit=crop', icon:'Pl', name:'Plaster Works',
     desc:'Plaster work for walls and ceilings, prepared and finished smoothly.',
     rate:null, outRate:null, materials:null,
     priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
-    offer:null, fuelNote:false },
-  { id:'painting-contracting', icon:'Pa', name:'Painting Contracting',
+    fuelNote:false },
+  { id:'painting-contracting', img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop', icon:'Pa', name:'Painting Contracting',
     desc:'Interior and exterior painting for homes and buildings, with neat preparation and a clean finish.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'electrical-fittings', icon:'E', name:'Electrical Fittings & Fixtures Repairing & Maintenance',
+    fuelNote:false },
+  { id:'electrical-fittings', img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&auto=format&fit=crop', icon:'E', name:'Electrical Fittings & Fixtures Repairing & Maintenance',
     desc:'Repair and maintenance of electrical fittings and fixtures — lights, switches, sockets and fittings, done safely.',
     rate:30, outRate:null, materials:null,
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
-    offer:null, fuelNote:false },
-  { id:'electromechanical', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
+    fuelNote:false },
+  { id:'electromechanical', img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80&auto=format&fit=crop', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
     desc:'Installation and maintenance of electromechanical equipment for homes and buildings.',
     rate:null, outRate:null, materials:null,
     priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
-    offer:null, fuelNote:false }
+    fuelNote:false }
 ];
 
 var WA = 'https://wa.me/971503836250?text=';
@@ -477,7 +462,7 @@ function money(n){ return 'AED ' + n.toFixed(2); }
     b.type = 'button'; b.className = 'card'; b.setAttribute('data-service', s.id);
     var tag = s.rate ? 'AED ' + s.rate + ' <span>as listed</span>'
                      : 'Price on request <span>confirm on WhatsApp</span>';
-    b.innerHTML = '<div class="icon">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price-tag">'+tag+'</div>';
+    b.innerHTML = '<img class="card-img" src="'+s.img+'" alt="'+s.name+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="card-body"><div class="icon">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price-tag">'+tag+'</div></div>';
     b.addEventListener('click', function(){ openBooking(s.id); });
     grid.appendChild(b);
   });
@@ -597,7 +582,7 @@ function buildStep2(){
 
 function openBooking(id){
   var svc = SERVICES.find(function(s){ return s.id === id; });
-  state = { svc: svc, loc: 'in', hours: 2, pros: 1, materials: false, offerApplied: false,
+  state = { svc: svc, loc: 'in', hours: 2, pros: 1, materials: false,
             date: '', time: '', address: '', name: '', phone: '',
             instructions: '' };
   document.getElementById('bv-title').textContent = svc.name;
@@ -608,16 +593,6 @@ function openBooking(id){
     ? svc.priceList.map(function(r){ return '<div class="price-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('')
     : '<div class="price-row"><span>Price</span><b>Price on request</b></div>';
   document.getElementById('bv-price-note').textContent = svc.priceNote;
-  // Offer (only if the live site has one for this service)
-  var offerPanel = document.getElementById('bv-offer-panel');
-  if (svc.offer) {
-    offerPanel.style.display = '';
-    document.getElementById('bv-offer-text').textContent = svc.offer.text;
-    document.getElementById('bv-offer-code').textContent = svc.offer.code;
-    document.getElementById('bv-offer-apply').textContent = 'Apply';
-    document.getElementById('bv-offer-apply').classList.remove('applied');
-    document.getElementById('bv-offer-note').style.display = 'none';
-  } else { offerPanel.style.display = 'none'; }
   // Materials (only where the live site prices materials)
   document.getElementById('bv-materials-panel').style.display = svc.materials ? '' : 'none';
   document.getElementById('bv-fuel-note').style.display = svc.fuelNote ? '' : 'none';
@@ -666,12 +641,6 @@ document.querySelectorAll('#bv-materials .pill').forEach(function(b){
     updateSummary();
   });
 });
-document.getElementById('bv-offer-apply').addEventListener('click', function(){
-  state.offerApplied = !state.offerApplied;
-  this.textContent = state.offerApplied ? 'Applied' : 'Apply';
-  this.classList.toggle('applied', state.offerApplied);
-  document.getElementById('bv-offer-note').style.display = state.offerApplied ? '' : 'none';
-});
 document.getElementById('bv-instructions').addEventListener('input', function(){
   state.instructions = this.value;
 });
@@ -711,7 +680,6 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
     'Instructions: ' + (state.instructions || '—'),
     'Total: ' + total
   ];
-  if (state.offerApplied && s.offer) lines.push('Offer: ' + s.offer.text + ' — Code: ' + s.offer.code);
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
 
