@@ -1,28 +1,19 @@
 # Aljory Cleaning Services
 
-Aljory Cleaning Services — cleaning and maintenance bookings in Abu Dhabi.
+Aljory Cleaning Services — professional cleaning in Abu Dhabi only.
 
-Book tiling, plumbing, painting, cleaning and maintenance, all in Abu Dhabi only.
-Bookings are confirmed on WhatsApp to +971 50 383 6250.
+Bookings are confirmed on WhatsApp to +971 50 383 6250, or by email to info@aljurycleaning.com.
 
-## Services (11)
+## Services (1)
 
-- Buildings Cleaning Services
-- Floor & Wall Tiling Works
-- Plumbing & Sanitary Installation
-- False Ceiling & Light Partitions Installation
-- Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance
-- Carpentry & wood Flooring Works
-- Wallpaper Fixing Works
-- Plaster Works
-- Painting Contracting
-- Electrical Fittings & Fixtures Repairing & Maintenance
-- Electromechanical Equipment Installation and Maintenance
+- Buildings Cleaning Services — AED 30/hr in the city, AED 40/hr out of the city, cleaning materials AED 5.
+
+Only cleaning services are offered now (from 2026-12-04). Tiling, plumbing, AC, carpentry, wallpaper, painting, electrical, false ceiling, plaster and electromechanical were removed at Sameer's instruction.
 
 ## Booking
 
-Pick a service, then follow the steps: price and hours (Step 1), day and time (Step 2), name, phone and address (Step 3) — and confirm on WhatsApp.
+Pick the service, then follow the steps: price and hours (Step 1), day and time (Step 2), name, phone and address (Step 3) — and confirm on WhatsApp.
 
 ## Site
 
-A single self-contained page: `index.html` (HTML + CSS + JS, no framework, no external images).
+A single self-contained page: `index.html` (HTML + CSS + JS, no framework). The hero banner plays one cleaning video (`videos/cleaning.mp4`, muted, autoplay, looping).
