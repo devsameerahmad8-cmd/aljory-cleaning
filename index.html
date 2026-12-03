@@ -22,8 +22,20 @@
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
   .brand-logo{background:transparent;border-radius:0;padding:0;display:inline-flex;align-items:center}
   .brand-logo img{height:44px;width:auto;display:block}
-  .hero-logo{background:transparent;border-radius:0;padding:0;display:inline-block;margin-bottom:22px}
+  .hero-logo{background:#fff;border-radius:14px;padding:10px 16px;display:inline-block;margin-bottom:22px}
   .hero-logo img{height:64px;width:auto;display:block}
+  /* ---- Hero video banner: three rotating videos (cleaning, maintenance,
+     electrician), muted autoplay, dark overlay so the logo and heading stay
+     clearly visible over the videos. ---- */
+  .hero{position:relative;overflow:hidden;background:#0f2a44}
+  .hero-videos{position:absolute;inset:0;z-index:0}
+  .hero-videos video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+  .hero-videos video.active{opacity:1}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,42,68,.55) 0%,rgba(15,42,68,.65) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-video-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .hero-video-nav button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .hero-video-nav button.active{background:#fff;color:var(--navy);font-weight:700;border-color:#fff}
   .footer-logo{background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;align-items:center;margin-bottom:10px}
   .footer-logo img{height:36px;width:auto;display:block}
   .contact-logo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:inline-block;margin-bottom:20px}
@@ -43,12 +55,12 @@
   .btn.yellow{background:var(--yellow);color:#1c2b3a;width:100%;padding:14px;font-size:17px;border-radius:12px}
   .btn.yellow:hover{background:var(--yellow-d)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-  .hero{background:linear-gradient(180deg,#ffffff 0%,#edf3f7 100%);color:var(--ink);padding:64px 0 72px}
-  .hero h1{color:var(--navy)}
+  .hero{background:#0f2a44;color:#fff;padding:64px 0 72px}
+  .hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
   .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 14px}
-  .hero p.lead{font-size:19px;color:#44586a;max-width:640px;margin-bottom:26px}
+  .hero p.lead{font-size:19px;color:#e8f0f6;max-width:640px;margin-bottom:26px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-note{margin-top:18px;color:#5a6b7c;font-size:14px}
+  .hero-note{margin-top:18px;color:#c8dbe8;font-size:14px}
   .location-box{background:#fff;border-radius:14px;padding:18px 20px;max-width:640px;margin:0 auto 26px;text-align:left;color:var(--ink);box-shadow:0 8px 30px rgba(15,42,68,.12)}
   .location-box label{font-size:15px;font-weight:700;color:var(--navy);display:block;margin-bottom:10px}
   .location-row{display:flex;gap:10px}
@@ -172,6 +184,12 @@
 <main id="top">
 <div id="home-view">
   <div class="hero">
+    <div class="hero-videos" aria-hidden="true">
+      <video class="active" src="videos/cleaning.mp4" muted autoplay playsinline preload="metadata"></video>
+      <video src="videos/maintenance.mp4" muted playsinline preload="metadata"></video>
+      <video src="videos/electrician.mp4" muted playsinline preload="metadata"></video>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center">
       <span class="hero-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
       <h1 style="max-width:760px;margin:0 auto 22px">Aljory Cleaning Services for homes and buildings in Abu Dhabi</h1>
@@ -188,6 +206,11 @@
         <a class="btn gold" href="#services">See our services</a>
       </div>
       <p class="hero-note">Abu Dhabi only &nbsp;|&nbsp; WhatsApp +971 50 383 6250</p>
+      <div class="hero-video-nav" role="group" aria-label="Banner videos">
+        <button type="button" class="active" data-video="0">Cleaning</button>
+        <button type="button" data-video="1">Maintenance</button>
+        <button type="button" data-video="2">Electrician</button>
+      </div>
     </div>
   </div>
 
@@ -712,6 +735,31 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
   ];
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
+
+// ---- Hero banner videos: rotate cleaning -> maintenance -> electrician,
+// one 10-second clip at a time, muted, looping forever. ----
+(function heroVideos(){
+  var vids = document.querySelectorAll('.hero-videos video');
+  var btns = document.querySelectorAll('.hero-video-nav button');
+  if (!vids.length) return;
+  var current = 0, timer = null;
+  function show(i){
+    current = (i + vids.length) % vids.length;
+    vids.forEach(function(v, idx){
+      v.classList.toggle('active', idx === current);
+      if (idx === current) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function(){}); }
+      else { v.pause(); }
+    });
+    btns.forEach(function(b, idx){ b.classList.toggle('active', idx === current); });
+  }
+  function next(){ show(current + 1); }
+  btns.forEach(function(b, idx){
+    b.addEventListener('click', function(){ show(idx); restart(); });
+  });
+  function restart(){ if (timer) clearInterval(timer); timer = setInterval(next, 10000); }
+  vids.forEach(function(v){ v.addEventListener('ended', next); });
+  restart();
+})();
 
 // Hero location search: carries the typed Abu Dhabi area into the booking address field.
 (function () {
