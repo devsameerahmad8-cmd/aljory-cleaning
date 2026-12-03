@@ -58,16 +58,26 @@
   section{padding:56px 0}
   h2{font-size:30px;color:var(--navy);margin-bottom:8px}
   .sub{color:var(--muted);margin-bottom:28px;max-width:720px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
-  .card:hover{border-color:var(--teal);box-shadow:0 6px 20px rgba(15,42,68,.12)}
-  .card-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dfe7ee}
-  .card-body{padding:22px}
-  .card .icon{width:46px;height:46px;border-radius:12px;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:14px}
-  .card h3{font-size:18px;color:var(--navy);margin-bottom:6px}
-  .card p{font-size:15px;color:var(--muted)}
-  .card .price-tag{margin-top:12px;font-weight:700;color:var(--teal);font-size:15px}
-  .card .price-tag span{font-weight:400;color:var(--muted);font-size:13px}
+  /* ---- Services grid — matches the "Leave your to-do list to us!" layout:
+     5 cards across, photo on top, name centred below, white background. ---- */
+  #services{background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 22px}
+  .card{background:#fff;border:0;border-radius:0;padding:0;overflow:visible;cursor:pointer;text-align:center;font:inherit;color:inherit;width:100%}
+  .card:hover{border-color:transparent;box-shadow:none}
+  .card:hover .card-img{opacity:.92}
+  .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#dfe7ee;border-radius:8px}
+  .card-body{padding:12px 4px 0;text-align:center}
+  .card h3{font-size:15px;font-weight:500;color:#222;margin-bottom:0;line-height:1.35}
+  /* 11th card sits centred in the third row (5 + 5 + 1). */
+  #service-grid .card:nth-child(11){grid-column:3}
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(3,1fr);gap:22px 18px}
+    #service-grid .card:nth-child(11){grid-column:2}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:18px 14px}
+    #service-grid .card:nth-child(11){grid-column:1 / -1;max-width:calc(50% - 7px);margin:0 auto}
+  }
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
   .step .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
@@ -456,7 +466,10 @@ var SERVICES = [
     priceList:[['Service price','AED 30']],
     priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
     fuelNote:false },
-  { id:'electromechanical', img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80&auto=format&fit=crop', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
+  { id:'electromechanical', img:'images/electromechanical.jpg', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
+    // Photo: engineer working on electromechanical equipment, by ThisisEngineering
+    // on Unsplash (Unsplash License, free to use), saved locally as
+    // images/electromechanical.jpg — distinct from the Plumbing card photo.
     desc:'Installation and maintenance of electromechanical equipment for homes and buildings.',
     rate:null, outRate:null, materials:null,
     priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
@@ -474,9 +487,9 @@ function money(n){ return 'AED ' + n.toFixed(2); }
   SERVICES.forEach(function(s){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'card'; b.setAttribute('data-service', s.id);
-    var tag = s.rate ? 'AED ' + s.rate + ' <span>as listed</span>'
-                     : 'Price on request <span>confirm on WhatsApp</span>';
-    b.innerHTML = '<img class="card-img" src="'+s.img+'" alt="'+s.name+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="card-body"><div class="icon">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price-tag">'+tag+'</div></div>';
+    // Card shows only the photo and the service name (desc/price stay in the
+    // booking page, which opens when the card is tapped).
+    b.innerHTML = '<img class="card-img" src="'+s.img+'" alt="'+s.name+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="card-body"><h3>'+s.name+'</h3></div>';
     b.addEventListener('click', function(){ openBooking(s.id); });
     grid.appendChild(b);
   });
