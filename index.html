@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aljory Cleaning Services — Cleaning &amp; Building Maintenance in Dubai</title>
-<meta name="description" content="Aljory Cleaning Services for homes and buildings in Dubai. Book tiling, plumbing, painting, cleaning and maintenance in Dubai. Book on WhatsApp.">
+<title>Aljory Cleaning Services — Cleaning &amp; Building Maintenance in Abu Dhabi</title>
+<meta name="description" content="Aljory Cleaning Services for homes and buildings in Abu Dhabi. Book tiling, plumbing, painting, cleaning and maintenance in Abu Dhabi. Book on WhatsApp.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <style>
@@ -174,11 +174,11 @@
   <div class="hero">
     <div class="wrap" style="text-align:center">
       <span class="hero-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
-      <h1 style="max-width:760px;margin:0 auto 22px">Aljory Cleaning Services for homes and buildings in Dubai</h1>
+      <h1 style="max-width:760px;margin:0 auto 22px">Aljory Cleaning Services for homes and buildings in Abu Dhabi</h1>
       <div class="location-box">
         <label for="hero-location">Where would you like to receive your service?</label>
         <div class="location-row">
-          <input type="text" id="hero-location" placeholder="Search for a Dubai area, street name, landmark...">
+          <input type="text" id="hero-location" placeholder="Search for an Abu Dhabi area, street name, landmark...">
           <button type="button" class="btn small" id="set-location">Set my location</button>
         </div>
         <p class="location-hint" id="location-hint"></p>
@@ -187,7 +187,7 @@
         <a class="btn" href="https://wa.me/971503836250?text=Hello%20Aljory%20Cleaning%2C%20I%20would%20like%20to%20book%20a%20cleaning%20service." target="_blank" rel="noopener">Book on WhatsApp</a>
         <a class="btn gold" href="#services">See our services</a>
       </div>
-      <p class="hero-note">Dubai only &nbsp;|&nbsp; WhatsApp +971 50 383 6250</p>
+      <p class="hero-note">Abu Dhabi only &nbsp;|&nbsp; WhatsApp +971 50 383 6250</p>
     </div>
   </div>
 
@@ -207,7 +207,7 @@
       <div class="steps">
         <div class="step"><div class="n">1</div><h3>Pick a service</h3><p>Choose the service you need and set the hours and professionals.</p></div>
         <div class="step"><div class="n">2</div><h3>Pick a date and time</h3><p>Choose the day and time that suits you.</p></div>
-        <div class="step"><div class="n">3</div><h3>Tell us where and who</h3><p>Share your Dubai address, your name and phone number.</p></div>
+        <div class="step"><div class="n">3</div><h3>Tell us where and who</h3><p>Share your Abu Dhabi address, your name and phone number.</p></div>
         <div class="step"><div class="n">4</div><h3>Confirm on WhatsApp</h3><p>We confirm your booking on WhatsApp and the team comes as agreed.</p></div>
       </div>
     </div>
@@ -216,9 +216,9 @@
   <section id="areas" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <h2>Service areas</h2>
-      <p class="sub">We work in Dubai only.</p>
+      <p class="sub">We work in Abu Dhabi only.</p>
       <div class="areas">
-        <span class="area">Dubai</span>
+        <span class="area">Abu Dhabi</span>
       </div>
     </div>
   </section>
@@ -393,7 +393,7 @@
 <footer>
   <div class="wrap" style="flex-direction:column;align-items:flex-start">
     <span class="footer-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
-    <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Dubai.</span>
+    <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Abu Dhabi.</span>
     <span>WhatsApp +971 50 383 6250</span>
   </div>
 </footer>
@@ -616,7 +616,7 @@ function openBooking(id){
             date: '', time: '', address: '', name: '', phone: '',
             instructions: '' };
   document.getElementById('bv-title').textContent = svc.name;
-  document.getElementById('bv-subtitle').textContent = 'Book ' + svc.name + ' with Aljory Cleaning Services in Dubai';
+  document.getElementById('bv-subtitle').textContent = 'Book ' + svc.name + ' with Aljory Cleaning Services in Abu Dhabi';
   // Price list
   var pl = document.getElementById('bv-price-list');
   pl.innerHTML = svc.priceList.length
@@ -706,14 +706,14 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
     'Time: ' + (state.time || '—'),
     'Name: ' + state.name,
     'Phone: ' + state.phone,
-    'Address: ' + state.address + ', Dubai',
+    'Address: ' + state.address + ', Abu Dhabi',
     'Instructions: ' + (state.instructions || '—'),
     'Total: ' + total
   ];
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
 
-// Hero location search: carries the typed Dubai area into the booking address field.
+// Hero location search: carries the typed Abu Dhabi area into the booking address field.
 (function () {
   var input = document.getElementById('hero-location');
   var hint = document.getElementById('location-hint');
