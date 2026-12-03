@@ -7,7 +7,7 @@ Bookings are confirmed on WhatsApp to +971 50 383 6250, or by email to info@alju
 
 ## Services (11)
 
-- Buildings Cleaning Services
+- Cleaning Service
 - Floor & Wall Tiling Works
 - Plumbing & Sanitary Installation
 - False Ceiling & Light Partitions Installation
