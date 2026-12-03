@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aljory Cleaning Services — Professional Cleaning in Abu Dhabi</title>
-<meta name="description" content="Aljory Cleaning Services for homes and buildings in Abu Dhabi. Book professional cleaning in Abu Dhabi. Book on WhatsApp.">
+<title>Aljory Cleaning Services — Cleaning &amp; Building Maintenance in Abu Dhabi</title>
+<meta name="description" content="Aljory Cleaning Services for homes and buildings in Abu Dhabi. Book tiling, plumbing, painting, cleaning and maintenance in Abu Dhabi. Book on WhatsApp.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <style>
@@ -81,15 +81,17 @@
   .card-img{width:100%;height:150px;object-fit:cover;flex-shrink:0;display:block;background:#dfe7ee;border-radius:8px}
   .card-body{padding:12px 4px 0;text-align:center;flex:1;display:flex;align-items:flex-start;justify-content:center}
   .card h3{font-size:15px;font-weight:500;color:#222;margin-bottom:0;line-height:1.35}
-  /* One service only — the single card sits centred. */
-  #service-grid{grid-template-columns:280px;justify-content:center}
+  /* 11th card sits centred in the third row (5 + 5 + 1). */
+  #service-grid .card:nth-child(11){grid-column:3}
   @media (max-width:900px){
     .card-img{height:140px}
     .grid{grid-template-columns:repeat(3,1fr);gap:22px 18px}
+    #service-grid .card:nth-child(11){grid-column:2}
   }
   @media (max-width:640px){
     .card-img{height:120px}
     .grid{grid-template-columns:repeat(2,1fr);gap:18px 14px}
+    #service-grid .card:nth-child(11){grid-column:1 / -1;max-width:calc(50% - 7px);margin:0 auto}
   }
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -183,7 +185,9 @@
 <div id="home-view">
   <div class="hero">
     <div class="hero-videos" aria-hidden="true">
-      <video class="active" src="videos/cleaning.mp4" muted autoplay loop playsinline preload="metadata"></video>
+      <video class="active" src="videos/cleaning.mp4" muted autoplay playsinline preload="metadata"></video>
+      <video src="videos/maintenance.mp4" muted playsinline preload="metadata"></video>
+      <video src="videos/electrician.mp4" muted playsinline preload="metadata"></video>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center">
@@ -202,15 +206,20 @@
         <a class="btn gold" href="#services">See our services</a>
       </div>
       <p class="hero-note">Abu Dhabi only &nbsp;|&nbsp; WhatsApp +971 50 383 6250</p>
+      <div class="hero-video-nav" role="group" aria-label="Banner videos">
+        <button type="button" class="active" data-video="0">Cleaning</button>
+        <button type="button" data-video="1">Maintenance</button>
+        <button type="button" data-video="2">Electrician</button>
+      </div>
     </div>
   </div>
 
   <section id="services">
     <div class="wrap">
-      <h2 style="text-align:center">Leave your to-do list to us!</h2>
-      <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Book professional cleaning for your home or building:</p>
+      <h2 style="text-align:center">Cleaning Services</h2>
+      <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Book tiling, plumbing, painting, cleaning and maintenance:</p>
       <div class="grid" id="service-grid"><!-- service cards are rendered by JS --></div>
-      <p class="sub" style="text-align:center;margin:18px auto 0;font-size:14px">Tap the service to see its price and book it.</p>
+      <p class="sub" style="text-align:center;margin:18px auto 0;font-size:14px">Tap a service to see its price and book it.</p>
     </div>
   </section>
 
@@ -407,7 +416,7 @@
 <footer>
   <div class="wrap" style="flex-direction:column;align-items:flex-start">
     <span class="footer-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
-    <span>© 2026 Aljory Cleaning — Professional Cleaning Services, Abu Dhabi.</span>
+    <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Abu Dhabi.</span>
     <span>WhatsApp +971 50 383 6250 &nbsp;|&nbsp; <a href="mailto:info@aljurycleaning.com" style="color:#a9c4d6">info@aljurycleaning.com</a></span>
   </div>
 </footer>
@@ -415,13 +424,14 @@
 <script>
 // ---------------------------------------------------------------------------
 // Prices — read from the live Aljory site (https://aljory-cleaning.vercel.app)
-// on 2026-12-03, booking page for Buildings Cleaning, fetched as text only.
+// on 2026-12-03, booking page for each service, fetched as text only.
 // - Buildings Cleaning: full price list verified on its booking page.
-// Only cleaning services are offered now (2026-12-04): the other services
-// (tiling, plumbing, AC, carpentry, wallpaper, painting, electrical,
-// false ceiling, plaster, electromechanical) were removed at Sameer's
-// instruction. Do not re-add them without his say-so.
-// ---------------------------------------------------------------------------
+// - Tiling, Plumbing, AC, Carpentry, Wallpaper, Painting, Electrical:
+//   live text fetch showed only "Price: 30 AED" — no breakdown, no promo,
+//   no materials price. Rate AED 30 is used for the total, as listed.
+// - False Ceiling, Plaster, Electromechanical: booking pages returned no
+//   extractable content, so NO price was verified — price on request.
+// Do not invent prices for those three.
 // ---------------------------------------------------------------------------
 var SERVICES = [
   { id:'buildings-cleaning', img:'https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800&q=80&auto=format&fit=crop', icon:'B', name:'Buildings Cleaning Services',
@@ -429,8 +439,68 @@ var SERVICES = [
     rate:30, outRate:40, materials:5,
     priceList:[['In the city','AED 30 per hour'],['Materials','AED 5'],['Out of the city','AED 40 per hour']],
     priceNote:'Prices as listed on the live Aljory site for this service.',
-    fuelNote:true }
-]
+    fuelNote:true },
+  { id:'floor-wall-tiling', img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80&auto=format&fit=crop', icon:'T', name:'Floor & Wall Tiling Works',
+    desc:'Floor and wall tiling for kitchens, bathrooms and other rooms, fitted neatly and finished properly.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'plumbing-sanitary', img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80&auto=format&fit=crop', icon:'P', name:'Plumbing & Sanitary Installation',
+    desc:'Plumbing and sanitary work — taps, sinks, toilets and water fittings, installed and repaired.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'false-ceiling', img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80&auto=format&fit=crop', icon:'F', name:'False Ceiling & Light Partitions Installation',
+    desc:'False ceilings and light partitions, installed to give rooms a clean, finished look.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    fuelNote:false },
+  { id:'air-conditioning', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/5085Installation_of_air_conditioners_in_the_Philippines_01.jpg/960px-5085Installation_of_air_conditioners_in_the_Philippines_01.jpg', icon:'A', name:'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
+    desc:'Installation and maintenance of air conditioning, ventilation and air filtration systems, so they run clean and cool.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'carpentry-flooring', img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop', icon:'C', name:'Carpentry & wood Flooring Works',
+    desc:'Carpentry and wood flooring — repairs, fittings, shelves and wood floors for your home.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'wallpaper-fixing', img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop', icon:'W', name:'Wallpaper Fixing Works',
+    desc:'Wallpaper fixing for homes and buildings, hung neatly for a fresh finish.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'plaster-works', img:'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80&auto=format&fit=crop', icon:'Pl', name:'Plaster Works',
+    desc:'Plaster work for walls and ceilings, prepared and finished smoothly.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    fuelNote:false },
+  { id:'painting-contracting', img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop', icon:'Pa', name:'Painting Contracting',
+    desc:'Interior and exterior painting for homes and buildings, with neat preparation and a clean finish.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'electrical-fittings', img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&auto=format&fit=crop', icon:'E', name:'Electrical Fittings & Fixtures Repairing & Maintenance',
+    desc:'Repair and maintenance of electrical fittings and fixtures — lights, switches, sockets and fittings, done safely.',
+    rate:30, outRate:null, materials:null,
+    priceList:[['Service price','AED 30']],
+    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    fuelNote:false },
+  { id:'electromechanical', img:'images/electromechanical.jpg', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
+    // Photo: engineer working on electromechanical equipment, by ThisisEngineering
+    // on Unsplash (Unsplash License, free to use), saved locally as
+    // images/electromechanical.jpg — distinct from the Plumbing card photo.
+    desc:'Installation and maintenance of electromechanical equipment for homes and buildings.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    fuelNote:false }
+];
 
 var WA = 'https://wa.me/971503836250?text=';
 var state = null;
@@ -666,13 +736,29 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
 
-// ---- Hero banner video: cleaning only, muted, autoplay, looping. ----
-// (Maintenance and electrician videos were removed 2026-12-04 — the site
-// now offers cleaning services only.)
+// ---- Hero banner videos: rotate cleaning -> maintenance -> electrician,
+// one 10-second clip at a time, muted, looping forever. ----
 (function heroVideos(){
-  var v = document.querySelector('.hero-videos video');
-  if (!v) return;
-  var p = v.play(); if (p) p.catch(function(){});
+  var vids = document.querySelectorAll('.hero-videos video');
+  var btns = document.querySelectorAll('.hero-video-nav button');
+  if (!vids.length) return;
+  var current = 0, timer = null;
+  function show(i){
+    current = (i + vids.length) % vids.length;
+    vids.forEach(function(v, idx){
+      v.classList.toggle('active', idx === current);
+      if (idx === current) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function(){}); }
+      else { v.pause(); }
+    });
+    btns.forEach(function(b, idx){ b.classList.toggle('active', idx === current); });
+  }
+  function next(){ show(current + 1); }
+  btns.forEach(function(b, idx){
+    b.addEventListener('click', function(){ show(idx); restart(); });
+  });
+  function restart(){ if (timer) clearInterval(timer); timer = setInterval(next, 10000); }
+  vids.forEach(function(v){ v.addEventListener('ended', next); });
+  restart();
 })();
 
 // Hero location search: carries the typed Abu Dhabi area into the booking address field.
